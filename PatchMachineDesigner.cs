@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using BepInEx.Logging;
 
@@ -280,6 +281,10 @@ namespace OreSys
         {
             machinedesignerui = GameObject.Find("GameSystem/MachineDesigner").GetComponent<MachineDesignerUI>();
         }
+        if(!machinedatamanager)
+        {
+            machinedatamanager = UnityEngine.GameObject.Find("Canvas_DataSaveAndLoad").GetComponent<MachineDataManager>();
+        }
         if(!AC)
         {
             AC = player.transform.Find("ArchitectureComplex");
@@ -346,10 +351,37 @@ namespace OreSys
             machinedesignerui.Param_UpdateMachineStatus();
         }
     }
+    private static void SetPageFromFloat(float pageVal)
+    {
+        NullCheck();
+        UI_ButtonAndValueContainer BAVC = pagebutton.GetComponent<UI_ButtonAndValueContainer>(); 
+        if(pageVal == 33f)
+        {
+            float skippedVal = pageVal + BAVC.CurrentValue - BAVC.LastValue;
+            machinedatamanager.ChangePage((int)skippedVal);
+            BAVC.CurrentValue = skippedVal;
+            return;
+        }
+        machinedatamanager.ChangePage((int)pageVal);     
+    }
+    private static void AddPageButton()
+    {
+        GameObject valueadjuster = UnityEngine.GameObject.Find("Canvas_MainMenu").transform.Find("Design_All/FrameAndOP/OffsetSettings/Designer_ContainerOffset/Designer_ValueAdjuster").gameObject;
+        RectTransform canvasdasl = UnityEngine.GameObject.Find("Canvas_DataSaveAndLoad").GetComponent<RectTransform>();
+        RectTransform pages = canvasdasl.Find("Panel/SL_Container/Pages").GetComponent<RectTransform>();
+        pageAction = Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<UnityAction<float>>(
+            (Action<float>)SetPageFromFloat);
+        pagebutton = GameObject.Instantiate(valueadjuster, pages);
+        pagebutton.GetComponent<UI_ButtonAndValueContainer>().GetValueMethod = pageAction;
+        pagebutton.GetComponent<UI_ButtonAndValueContainer>().SetMaxMin(0.0f, (float)Plugin.MaxPages.Value);
+        pagebutton.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,260.0f);
+
+    }
     [HarmonyPostfix]
 	[HarmonyPatch(typeof(MachineDesignerUI), nameof(MachineDesignerUI.Start))]
 	public static void MachineDesignerUI_Start(MachineDesignerUI __instance)
 	{
+        AddPageButton();
 		__instance.Misc_MachineNameInput.onSelect.AddListener((Action<string>)((str) => { uiinputactive = true; })); // designerUI?.modNav.active = false;
 		__instance.Misc_MachineNameInput.onDeselect.AddListener((Action<string>)((str) => { uiinputactive = false; }));
 		__instance.Misc_MachineDescriptionInput.onSelect.AddListener((Action<string>)((str) => { uiinputactive = true; }));
@@ -380,7 +412,10 @@ namespace OreSys
     private static MachineManager machinemanager;
     private static MachineDesignerUI machinedesignerui;
     private static MachineDesignerMain machinedesignermain;
+    private static MachineDataManager machinedatamanager;
     private static Transform AC;
+    private static UnityAction<float> pageAction;
+    private static GameObject pagebutton;
     private static bool heatpreviewactive = false;
     private static bool separatepreviewactive = false;
     private static bool uiinputactive = false;

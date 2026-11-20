@@ -40,7 +40,7 @@ public class Plugin : BasePlugin
     public static ConfigEntry<Key> EmitterPreviewKeybind;
     public static ConfigEntry<bool> SeparatePreviewAnimation;
     public static ConfigEntry<string> RetryEncouragementMessages;
-
+    public static ConfigEntry<int> MaxPages;
     public override void Load()
     { 
         // Plugin startup logic
@@ -83,6 +83,7 @@ public class Plugin : BasePlugin
         OverdrivePreviewKeybind = config.Bind("Keybinds", "Overdrive Preview Keybind", Key.K, "The keybind for toggling overdrive preview.");
         EmitterPreviewKeybind = config.Bind("Keybinds", "Emitter Preview Keybind", Key.M, "The keybind for viewing emitterload.");
         PhotomodeKeybind = config.Bind("Keybinds", "Photomode Keybind", Key.P, "The keybind for toggling photomode.");
+        MaxPages = config.Bind("Preferences", "MaxPages", 100, "The amount of pages for the architecture save/load menu.");
     }
     
 }

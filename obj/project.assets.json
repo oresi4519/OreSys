@@ -111,7 +111,7 @@
           }
         }
       },
-      "BepInEx.Core/6.0.0-be.791": {
+      "BepInEx.Core/6.0.0-be.793": {
         "type": "package",
         "dependencies": {
           "HarmonyX": "2.10.2",
@@ -135,7 +135,7 @@
           "build/BepInEx.PluginInfoProps.props": {}
         }
       },
-      "BepInEx.Unity.Common/6.0.0-be.791": {
+      "BepInEx.Unity.Common/6.0.0-be.793": {
         "type": "package",
         "dependencies": {
           "AssetRipper.Primitives": "3.2.0",
@@ -152,11 +152,11 @@
           }
         }
       },
-      "BepInEx.Unity.IL2CPP/6.0.0-be.791": {
+      "BepInEx.Unity.IL2CPP/6.0.0-be.793": {
         "type": "package",
         "dependencies": {
-          "BepInEx.Core": "6.0.0-be.791",
-          "BepInEx.Unity.Common": "6.0.0-be.791",
+          "BepInEx.Core": "6.0.0-be.793",
+          "BepInEx.Unity.Common": "6.0.0-be.793",
           "HarmonyX": "2.10.2",
           "Iced": "1.21.0",
           "Il2CppInterop.Generator": "1.5.3",
@@ -1630,13 +1630,13 @@
         "lib/netstandard2.0/AssetRipper.Primitives.xml"
       ]
     },
-    "BepInEx.Core/6.0.0-be.791": {
-      "sha512": "HIZr61YRdt4X6KITOQrDGWIcYNHdRWHf5kpcmtJ9d/dUGG+8lOdW5f4u+kbz0blwOSNBr8FjCTLuFe54u7O0TA==",
+    "BepInEx.Core/6.0.0-be.793": {
+      "sha512": "OY+trTgPGpdqbzvU90BC3DiqsXYb6ckUWgqUxzoO6npU5BXG2VwGbplx3g5R1JeFdvsrFbVBLjpC/L9omCANfw==",
       "type": "package",
-      "path": "bepinex.core/6.0.0-be.791",
+      "path": "bepinex.core/6.0.0-be.793",
       "files": [
         ".nupkg.metadata",
-        "bepinex.core.6.0.0-be.791.nupkg.sha512",
+        "bepinex.core.6.0.0-be.793.nupkg.sha512",
         "bepinex.core.nuspec",
         "lib/net35/BepInEx.Core.dll",
         "lib/net35/BepInEx.Core.xml",
@@ -1656,13 +1656,13 @@
         "build/BepInEx.PluginInfoProps.props"
       ]
     },
-    "BepInEx.Unity.Common/6.0.0-be.791": {
-      "sha512": "S3GBTGXtOomptrTKQbhCDP9jYyc8Hy2Z16VgRGkcsolA5smSypFqdmi88do7u48vXy6vkO1Hh8uXoCzHPmNcug==",
+    "BepInEx.Unity.Common/6.0.0-be.793": {
+      "sha512": "Kb1iFbUyyZJyifd+8PkSf+CHJ6eTJ+PDSEsMupD6SfqZWkVJE8DwovqzzHf0XjfRsMxyOj4An/Yp9IejHoEWKQ==",
       "type": "package",
-      "path": "bepinex.unity.common/6.0.0-be.791",
+      "path": "bepinex.unity.common/6.0.0-be.793",
       "files": [
         ".nupkg.metadata",
-        "bepinex.unity.common.6.0.0-be.791.nupkg.sha512",
+        "bepinex.unity.common.6.0.0-be.793.nupkg.sha512",
         "bepinex.unity.common.nuspec",
         "lib/net35/BepInEx.Unity.Common.dll",
         "lib/net35/BepInEx.Unity.Common.xml",
@@ -1671,13 +1671,13 @@
         "logo.png"
       ]
     },
-    "BepInEx.Unity.IL2CPP/6.0.0-be.791": {
-      "sha512": "/pMi3n1vfB5ipcDs2zlCvMqrFuACS4irOQfAULS3jjIg3Rq5IlpMgLrmId0RnRyum2KVla1732JclBjjFF05Eg==",
+    "BepInEx.Unity.IL2CPP/6.0.0-be.793": {
+      "sha512": "uApJQcQ7ffVYF5uHyZDn1bZ6nXqNkcPHEyJZlYP+tLQAwkAnIemYq1Dn/NCvQlDmhnqqtEKeVVJ4BqFWNuO/fA==",
       "type": "package",
-      "path": "bepinex.unity.il2cpp/6.0.0-be.791",
+      "path": "bepinex.unity.il2cpp/6.0.0-be.793",
       "files": [
         ".nupkg.metadata",
-        "bepinex.unity.il2cpp.6.0.0-be.791.nupkg.sha512",
+        "bepinex.unity.il2cpp.6.0.0-be.793.nupkg.sha512",
         "bepinex.unity.il2cpp.nuspec",
         "lib/net6.0/BepInEx.Unity.IL2CPP.dll",
         "lib/net6.0/BepInEx.Unity.IL2CPP.xml",
@@ -4664,7 +4664,7 @@
     "C:\\Users\\eight\\.nuget\\packages\\": {}
   },
   "project": {
-    "version": "1.7.0",
+    "version": "1.9.0",
     "restore": {
       "projectUniqueName": "D:\\OresiPlugins\\OreSys\\OreSys.csproj",
       "projectName": "OreSys",
