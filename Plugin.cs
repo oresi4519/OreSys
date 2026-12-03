@@ -41,6 +41,7 @@ public class Plugin : BasePlugin
     public static ConfigEntry<bool> SeparatePreviewAnimation;
     public static ConfigEntry<string> RetryEncouragementMessages;
     public static ConfigEntry<int> MaxPages;
+    public static ConfigEntry<int> AutoRetryThreshold;
     public override void Load()
     { 
         // Plugin startup logic
@@ -52,7 +53,7 @@ public class Plugin : BasePlugin
 		assets = UniverseLib.AssetBundle.LoadFromFile(bundlePath) ?? throw new Exception("Failed to load assets! Please report this bug to the developer, along with any game logs. Aborting mod initializaton.");
 		Log.LogInfo("Loading keybinds...");
         config = Config;
-		LoadKeybinds();
+		LoadConfig();
         Log.LogInfo("Loading retry patch...");
         Harmony.CreateAndPatchAll(typeof(RetryPatch));
         Log.LogInfo("Loading machine designer patch...");
@@ -72,7 +73,7 @@ public class Plugin : BasePlugin
 	}
 
 
-    public static void LoadKeybinds()
+    public static void LoadConfig()
     {
         RetryKeybind = config.Bind("Keybinds", "Retry Keybind", Key.T, "The keybind for retrying a match.");
         RetryEncouragementMessages = config.Bind("Preferences", "Encouragement Messages", string.Join("|", RetryPatch.DefaultEncouragementMessages), "Encouragement messages to log when retrying a match. Leave it empty to disable encouragement messages.");
@@ -84,6 +85,7 @@ public class Plugin : BasePlugin
         EmitterPreviewKeybind = config.Bind("Keybinds", "Emitter Preview Keybind", Key.M, "The keybind for viewing emitterload.");
         PhotomodeKeybind = config.Bind("Keybinds", "Photomode Keybind", Key.P, "The keybind for toggling photomode.");
         MaxPages = config.Bind("Preferences", "MaxPages", 100, "The amount of pages for the architecture save/load menu.");
+        AutoRetryThreshold = config.Bind("Preferences", "AutoRetryThreshold", 0, "The score threshold that triggers retry automatically if the total score drops below it. Enter 0 to disable the feature.");
     }
     
 }

@@ -6,9 +6,9 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v6.0": {
-      "OreSys/1.9.0": {
+      "OreSys/1.10.0": {
         "dependencies": {
-          "ArchEmperorLib": "0.3.0.0",
+          "ArchEmperorLib": "0.3.2.0",
           "Assembly-CSharp": "0.0.0.0",
           "Fusion.Runtime": "2.0.9.0",
           "Il2Cppmscorlib": "4.0.0.0",
@@ -22,11 +22,11 @@
           "OreSys.dll": {}
         }
       },
-      "ArchEmperorLib/0.3.0.0": {
+      "ArchEmperorLib/0.3.2.0": {
         "runtime": {
           "ArchEmperorLib.dll": {
-            "assemblyVersion": "0.3.0.0",
-            "fileVersion": "0.3.0.0"
+            "assemblyVersion": "0.3.2.0",
+            "fileVersion": "0.3.2.0"
           }
         }
       },
@@ -97,12 +97,12 @@
     }
   },
   "libraries": {
-    "OreSys/1.9.0": {
+    "OreSys/1.10.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "ArchEmperorLib/0.3.0.0": {
+    "ArchEmperorLib/0.3.2.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""
