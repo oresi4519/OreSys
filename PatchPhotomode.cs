@@ -13,6 +13,7 @@ namespace OreSys
     public static void RechargePluginsOnO(InGamePause __instance)
     {
         if(Keyboard.current != null &&
+            Plugin.PhotomodeKeybind.Value != Key.None &&
             UnityEngine.InputSystem.Keyboard.current[Plugin.PhotomodeKeybind.Value].wasPressedThisFrame &&
             !isinDiorama)
         {

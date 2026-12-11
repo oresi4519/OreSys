@@ -16,6 +16,7 @@ namespace OreSys
     public static void HeatPreviewOnU(MachineDesignerMain __instance)
     {
         if(Keyboard.current != null &&
+            Plugin.HeatPreviewKeybind.Value != Key.None &&
             UnityEngine.InputSystem.Keyboard.current[Plugin.HeatPreviewKeybind.Value].wasPressedThisFrame &&
             !PhotomodePatch.isinDiorama)
         {
@@ -58,8 +59,10 @@ namespace OreSys
 	[HarmonyPatch(typeof(MachineDesignerMain), "Update")]
     public static void SeparatePreviewOnF()
     {
-        if(Keyboard.current != null && Keyboard.current[Plugin.SeparatePreviewKeybind.Value].wasPressedThisFrame &&
-        !PhotomodePatch.isinDiorama)
+        if(Keyboard.current != null &&
+            Plugin.SeparatePreviewKeybind.Value != Key.None &&
+            Keyboard.current[Plugin.SeparatePreviewKeybind.Value].wasPressedThisFrame &&
+            !PhotomodePatch.isinDiorama)
         {
             NullCheck();
             var inputActive = player ? player.GetComponent<LocalHumanInput>().IsEnable : false;
@@ -103,6 +106,7 @@ namespace OreSys
     public static void OverdrivePreviewOnK()
     {
         if(Keyboard.current != null &&
+            Plugin.OverdrivePreviewKeybind.Value != Key.None &&
             UnityEngine.InputSystem.Keyboard.current[Plugin.OverdrivePreviewKeybind.Value].wasPressedThisFrame &&
             !PhotomodePatch.isinDiorama)
         {
@@ -183,6 +187,7 @@ namespace OreSys
     public static void RechargePluginsOnO(StatusManager __instance)
     {
         if(Keyboard.current != null &&
+            Plugin.PluginRechargeKeybind.Value != Key.None &&
             UnityEngine.InputSystem.Keyboard.current[Plugin.PluginRechargeKeybind.Value].wasPressedThisFrame &&
             !PhotomodePatch.isinDiorama)
         {
@@ -225,6 +230,7 @@ namespace OreSys
     public static void EmitterloadViewOnM()
     {
         if(Keyboard.current != null &&
+            Plugin.EmitterPreviewKeybind.Value != Key.None &&
             UnityEngine.InputSystem.Keyboard.current[Plugin.EmitterPreviewKeybind.Value].wasPressedThisFrame &&
             !PhotomodePatch.isinDiorama)
         {

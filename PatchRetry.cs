@@ -16,6 +16,7 @@ namespace OreSys
     {
         NullCheck();  
         if(Keyboard.current != null &&
+            Plugin.RetryKeybind.Value != Key.None &&
             UnityEngine.InputSystem.Keyboard.current[Plugin.RetryKeybind.Value].wasPressedThisFrame)
         {
             TryRetry();
