@@ -311,6 +311,7 @@ namespace OreSys
         machinedesignermain.Paint_PreviewHeating_Play();
         statusmanager.CurrentHeat = statusmanager.GetMaxHeat();
         statusmanager.UpdateHeat();
+        Plugin.Log.LogInfo($"Critical Multiplier = {statusmanager.ActionSpeed_CriticalMultiplier}");
         heatpreviewactive = true;
     }
     private static void DisableSeparatePreview()
