@@ -61,8 +61,20 @@ public class Plugin : BasePlugin
         Log.LogInfo("Loading photomode patch...");
         Harmony.CreateAndPatchAll(typeof(PhotomodePatch));
         Log.LogInfo("Registering to ArchEmperorLib...");
-        ModRegistry.Register(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION, RequirementScope.ClientOptional, VersionStrictness.None, null);
+        //ModRegistry.Register(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION, RequirementScope.ClientOptional, VersionStrictness.None, null);
         Harmony.CreateAndPatchAll(typeof(RegisterArchCredit));
+        
+        ModRecord record = new()
+		{
+			Id = MyPluginInfo.PLUGIN_GUID,
+			Name = MyPluginInfo.PLUGIN_NAME,
+			Version = MyPluginInfo.PLUGIN_VERSION,
+			Scope = RequirementScope.ClientOptional,
+			Strictness = VersionStrictness.None
+		};
+		ModRegistry.Register(record);
+        
+        ArchEmperorLib.ModManager.SetModStatus(MyPluginInfo.PLUGIN_GUID, ModManager.ModStatusEnum.OK);
         Log.LogInfo($"{MyPluginInfo.PLUGIN_GUID} is loaded!");
     }
 
